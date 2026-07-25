@@ -8,7 +8,6 @@ What is planned, in plain language -- no versions, no dates, just the work ahead
 - [Custom icons and animations](#custom-icons-and-animations)
 - [Arm servo trims](#arm-servo-trims)
 - [Servo calibration wizard](#servo-calibration-wizard)
-- [Example sketches](#example-sketches)
 - [More add-on modules](#more-add-on-modules)
 
 ## Non-blocking motion engine
@@ -83,18 +82,6 @@ left leg: +/- to adjust, enter to accept
 ```
 
 Should cover the arms too, once they have trims of their own. See [Calibration](Calibration).
-
-## Example sketches
-
-A numbered `examples/` folder, beginner to advanced, shown in both the Arduino IDE and PlatformIO example browsers:
-
-1. **HelloHeart** -- start the robot, show a heart.
-2. **ObstacleAvoidance** -- roam and react to obstacles.
-3. **SerialConsole** -- bench-test hardware from the Serial Monitor.
-4. **HumanoidArms** -- the arms preset and arm moves.
-5. **PowerUser** -- custom config, module layer, raw-driver escape hatch.
-
-The [Examples](Examples) page already carries sketches of this kind, ready to paste. What is left is bundling them into the library itself, worth doing once the feature set settles so they never go stale.
 
 ## More add-on modules
 

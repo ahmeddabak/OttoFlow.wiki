@@ -142,7 +142,7 @@ Your part now comes up with the rest of the robot whenever it is enabled.
 
 ## Step 5: an example
 
-Ship a short sketch so people can see it work, and add it to the single top-level include if it is a core part. The [Roadmap](Roadmap#example-sketches) describes the planned `examples/` folder.
+Ship a short sketch so people can see it work, and add it to the single top-level include if it is a core part. The [Examples](Examples) page is where sketches live today.
 
 ```cpp
 #include <OttoFlow.h>
