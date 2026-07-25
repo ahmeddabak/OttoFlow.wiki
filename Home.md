@@ -72,7 +72,14 @@ Start at the top layer. Drop one level whenever you need more control. Nothing i
 - [Voice](Voice) -- sounds, tones, and melodies.
 - [Movement](Movement) -- walking, turning, dance moves, gestures, poses.
 - [Arms](Arms) -- the optional humanoid arm servos.
-- [Sensors](Sensors) -- touch, microphone, light, and the motion sensor.
+
+**The Senses**
+
+- [Sensors](Sensors) -- the overview: which sense is which, and the habits common to all.
+- [Touch](Touch) -- the touch pad or push button.
+- [Ears](Ears) -- the microphone: loudness and clap detection.
+- [Light](Light) -- the photoresistor.
+- [Balance](Balance) -- the MPU-6050 motion sensor: tilt, upside down, shake.
 
 **Digging Deeper**
 

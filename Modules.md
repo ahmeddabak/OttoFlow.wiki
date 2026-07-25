@@ -158,7 +158,7 @@ Nothing happens unless arms are enabled in the [configuration](Configuration#con
 
 ## TouchSensor
 
-The touch pad or push button. See also [Sensors](Sensors#touch).
+The touch pad or push button. See also [Touch](Touch).
 
 ```cpp
 bool held    = TouchSensor::isTouched();   // current state
@@ -169,7 +169,7 @@ bool tapped  = TouchSensor::wasTapped();   // changed since last call
 
 ## SoundSensor
 
-The microphone. See also [Sensors](Sensors#ears-the-microphone).
+The microphone. See also [Ears](Ears).
 
 ```cpp
 int raw       = SoundSensor::rawLevel();               // 0..1023
@@ -179,7 +179,7 @@ bool isLoud   = SoundSensor::isLouderThanPercent(60, 50);
 
 ## LightSensor
 
-The photoresistor. No facade -- the name is already plain. See also [Sensors](Sensors#light).
+The photoresistor. No facade -- the name is already plain. See also [Light](Light).
 
 ```cpp
 int raw       = LightSensor::raw();                    // 0..1023
@@ -200,7 +200,7 @@ Stream& s = Bluetooth::stream();   // hand to Console or AppLink, or read direct
 
 ## Mpu6050
 
-The motion sensor. See also [Sensors](Sensors#balance-the-motion-sensor).
+The motion sensor. See also [Balance](Balance).
 
 ```cpp
 bool ok = Mpu6050::begin();        // called by start() when enabled

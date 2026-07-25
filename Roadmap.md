@@ -91,4 +91,4 @@ Most kit extras already ship (touch, sound sensor, photoresistor, Bluetooth with
 
 - **RGB LEDs** -- mood colours.
 - **APDS-9960** -- hand-gesture, colour, and proximity sensor found in some kits.
-- **Tilt-reactive behaviours** -- use the MPU-6050 to detect a fall and get up, or protest when picked up. The sensor module exists; the behaviours do not yet. See [Sensors](Sensors#balance-the-motion-sensor).
+- **Tilt-reactive behaviours** -- use the MPU-6050 to detect a fall and get up, or protest when picked up. The sensor module exists; the behaviours do not yet. See [Balance](Balance).

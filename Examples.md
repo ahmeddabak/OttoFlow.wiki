@@ -61,7 +61,7 @@ void loop() {
 
 A safe-on-a-desk companion: it never walks, but reacts to a hand, a tap, and a clap with faces, sounds, and a wave.
 
-**Needs:** distance sensor, [touch sensor](Sensors#touch) (pin A0), and [microphone](Sensors#ears-the-microphone) (pin A6). Arms are optional -- the wave is a no-op without them.
+**Needs:** distance sensor, [touch sensor](Touch) (pin A0), and [microphone](Ears) (pin A6). Arms are optional -- the wave is a no-op without them.
 
 ```cpp
 #include <OttoFlow.h>
@@ -98,7 +98,7 @@ void loop() {
 
 **How it works**
 
-- `Touch::wasTapped()` fires once per tap because it detects the *change*, so a resting finger does not keep re-triggering. It works whether your sensor is momentary or toggle -- see [Sensors](Sensors#momentary-and-toggle-sensors).
+- `Touch::wasTapped()` fires once per tap because it detects the *change*, so a resting finger does not keep re-triggering. It works whether your sensor is momentary or toggle -- see [Touch](Touch#momentary-and-toggle-sensors).
 - The `return` after each reaction lets the heart or surprise face linger for its `delay()` before the resting face takes back over.
 - `Arms::waveRight()` on a biped build is a silent no-op, so the one sketch runs on both kits with no `#ifdef`.
 - The loop issues no leg commands, so the feet stay put -- safe on a desk.
@@ -107,7 +107,7 @@ void loop() {
 
 Clap to cue the next move in a playlist of gestures.
 
-**Needs:** [microphone](Sensors#ears-the-microphone) (pin A6), and room to move -- gestures move the legs.
+**Needs:** [microphone](Ears) (pin A6), and room to move -- gestures move the legs.
 
 ```cpp
 #include <OttoFlow.h>
@@ -143,7 +143,7 @@ void loop() {
 
 Hold Otto in your hand and it reacts to being shaken, tilted, or turned upside down -- a good first check that the motion sensor works.
 
-**Needs:** the [MPU-6050 motion sensor](Sensors#balance-the-motion-sensor) wired to I2C (A4/A5) and enabled in the config.
+**Needs:** the [MPU-6050 motion sensor](Balance) wired to I2C (A4/A5) and enabled in the config.
 
 ```cpp
 #include <OttoFlow.h>

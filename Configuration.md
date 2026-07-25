@@ -149,7 +149,7 @@ More samples means steadier numbers and slower reads. See [Eyes](Eyes) for the t
 | `pin` | `A0` | TTP223 signal pin, or a push button |
 | `toggleMode` | `false` | `false`: output is HIGH only while touched. `true`: output flips on every touch |
 
-Some kits ship the sensor soldered in toggle mode. `Touch::wasTapped()` works in both -- see [Sensors](Sensors).
+Some kits ship the sensor soldered in toggle mode. `Touch::wasTapped()` works in both -- see [Touch](Touch#momentary-and-toggle-sensors).
 
 ### `soundSensor` / `lightSensor`
 

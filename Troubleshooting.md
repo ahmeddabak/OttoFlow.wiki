@@ -53,7 +53,7 @@ Symptoms grouped by the part that shows them. Most first-build problems are wiri
 
 ## Sensors
 
-**Touch fires many times per touch, or never once.** Use `wasTapped()`, not `isTouched()`, for once-per-touch events. If your board is the toggle type, set `config.touch.toggleMode = true`. See [Sensors](Sensors#touch).
+**Touch fires many times per touch, or never once.** Use `wasTapped()`, not `isTouched()`, for once-per-touch events. If your board is the toggle type, set `config.touch.toggleMode = true`. See [Touch](Touch).
 
 **The microphone reads constant nonsense.** Check the gain potentiometer on the sensor board, and find your room's idle level with `watch mic` before choosing a threshold. An unconnected pin reads as noise.
 

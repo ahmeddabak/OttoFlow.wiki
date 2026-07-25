@@ -131,7 +131,7 @@ bool Motion::isEnabled();
 Gestures::play(Gesture gesture);
 ```
 
-### Touch, Ears, Balance -- [details](Sensors)
+### Touch -- [details](Touch) | Ears -- [details](Ears) | Balance -- [details](Balance)
 
 ```cpp
 bool Touch::isTouched();   bool Touch::wasTapped();

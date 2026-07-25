@@ -18,7 +18,14 @@
 - [Voice](Voice)
 - [Movement](Movement)
 - [Arms](Arms)
+
+**The Senses**
+
 - [Sensors](Sensors)
+- [Touch](Touch)
+- [Ears](Ears)
+- [Light](Light)
+- [Balance](Balance)
 
 **Digging Deeper**
 
