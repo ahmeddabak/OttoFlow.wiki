@@ -98,7 +98,7 @@ Start at the top layer. Drop one level whenever you need more control. Nothing i
 
 ## Hardware scope
 
-Arduino Nano (ATmega328) with the Otto biped or Humanoid build: four leg and foot servos, an HC-SR04 distance sensor, a MAX7219 8x8 matrix, and a buzzer. Optional and config-enabled: two arm servos, a touch sensor, a microphone, a photoresistor, a Bluetooth serial module, and an MPU-6050 motion sensor. ESP32 support is on the [Roadmap](Roadmap).
+Arduino Nano (ATmega328) with the Otto biped or Humanoid build: four leg and foot servos, an HC-SR04 distance sensor, a MAX7219 8x8 matrix, and a buzzer. Optional and config-enabled: two arm servos, a touch sensor, a microphone, a photoresistor, a Bluetooth serial module, and an MPU-6050 motion sensor. Other boards are out of scope for now.
 
 ## License
 

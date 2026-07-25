@@ -9,8 +9,6 @@ What is planned, in plain language -- no versions, no dates, just the work ahead
 - [Arm servo trims](#arm-servo-trims)
 - [Servo calibration wizard](#servo-calibration-wizard)
 - [Example sketches](#example-sketches)
-- [Publish to library registries](#publish-to-library-registries)
-- [ESP32 / ESP8266 support](#esp32--esp8266-support)
 - [More add-on modules](#more-add-on-modules)
 
 ## Non-blocking motion engine
@@ -97,14 +95,6 @@ A numbered `examples/` folder, beginner to advanced, shown in both the Arduino I
 5. **PowerUser** -- custom config, module layer, raw-driver escape hatch.
 
 The [Examples](Examples) page already carries sketches of this kind, ready to paste. What is left is bundling them into the library itself, worth doing once the feature set settles so they never go stale.
-
-## Publish to library registries
-
-Submit to the PlatformIO Registry and the Arduino Library Manager so anyone can install OttoFlow by name -- `lib_deps = OttoFlow`, or an IDE library search -- instead of a git URL. Best done after the API has survived real users without breaking changes. See [Installation](Installation).
-
-## ESP32 / ESP8266 support
-
-Support the WiFi-capable Otto variants. OttoDIYLib already compiles for ESP32; OttoFlow needs conditional servo and tone backends and a test robot on that board. This opens the door to web-based remote control later.
 
 ## More add-on modules
 

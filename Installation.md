@@ -20,7 +20,7 @@ Both dependencies are declared by OttoFlow, so your package manager installs the
 
 ## PlatformIO
 
-Add OttoFlow to the `lib_deps` of your environment. OttoFlow is not yet in the PlatformIO registry (see the [Roadmap](Roadmap)), so point at the git repository:
+Add OttoFlow to the `lib_deps` of your environment. OttoFlow is not in the PlatformIO registry, so point at the git repository:
 
 ```ini
 [env:nanoatmega328]
