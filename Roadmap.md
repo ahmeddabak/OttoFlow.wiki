@@ -6,6 +6,7 @@ What is planned, in plain language -- no versions, no dates, just the work ahead
 - [Event system](#event-system)
 - [Bench mode in one call](#bench-mode-in-one-call)
 - [Custom icons and animations](#custom-icons-and-animations)
+- [Arm servo trims](#arm-servo-trims)
 - [Servo calibration wizard](#servo-calibration-wizard)
 - [Example sketches](#example-sketches)
 - [Publish to library registries](#publish-to-library-registries)
@@ -54,16 +55,36 @@ Mouth::showCustom(MyAlien);
 
 Stored in flash (`PROGMEM`), so they cost no RAM. See [Mouth](Mouth).
 
+## Arm servo trims
+
+The four leg servos have trims. The two arm servos have none -- they run on the plain `Servo` library, so a horn seated a few degrees off leaves one arm resting visibly lower than the other, and the only fixes today are reseating the horn or offsetting every angle by hand in your sketch.
+
+Planned: the same treatment the legs already get.
+
+```cpp
+cfg.arms.leftTrim  = 0;
+cfg.arms.rightTrim = 5;    // applied to every arm move
+```
+
+Applied inside the `ArmServos` positioning calls, so that `center()`, `up()`, `down()` and the waves all inherit it -- plus an `armtrim` console command for the same adjust-and-look loop as `trim`. See [Arms](Arms#mounting-and-angles) and [Calibration](Calibration).
+
 ## Servo calibration wizard
 
-The trim API exists (`Legs::setTrimsDegrees()`, `saveTrimsToEeprom()`), but tuning still means edit, flash, look, repeat. Planned: an interactive session in the serial console.
+The trim API exists (`Legs::setTrimsDegrees()`, `saveTrimsToEeprom()`), and the console already sets all four at once:
 
 ```
-> trim legleft -3     (servo moves immediately, judge by eye)
+> trim -4 3 0 -2      (left leg, right leg, left foot, right foot)
 > trim save           (stored in EEPROM, loaded on every start)
 ```
 
-See [Calibration](Calibration).
+But you tune four numbers at a time while holding in your head which is which. Planned: one servo at a time, with guided prompts.
+
+```
+> trim wizard
+left leg: +/- to adjust, enter to accept
+```
+
+Should cover the arms too, once they have trims of their own. See [Calibration](Calibration).
 
 ## Example sketches
 
@@ -75,7 +96,7 @@ A numbered `examples/` folder, beginner to advanced, shown in both the Arduino I
 4. **HumanoidArms** -- the arms preset and arm moves.
 5. **PowerUser** -- custom config, module layer, raw-driver escape hatch.
 
-Written once the feature set settles, so they never go stale.
+The [Examples](Examples) page already carries sketches of this kind, ready to paste. What is left is bundling them into the library itself, worth doing once the feature set settles so they never go stale.
 
 ## Publish to library registries
 

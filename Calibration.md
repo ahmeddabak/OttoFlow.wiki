@@ -11,7 +11,7 @@
 
 No two servos rest at exactly the same angle, and no two Ottos are assembled identically. Calibration -- setting a small trim on each of the four leg servos -- is what makes your robot stand square and walk straight instead of curving off to one side.
 
-Trims apply to the four leg and foot servos, which run through OttoDIYLib. Arm servos use the plain `Servo` library and are not trimmed; adjust arm angles in your own code if needed.
+Trims apply to the four leg and foot servos, which run through OttoDIYLib. Arm servos use the plain `Servo` library and are not trimmed -- adjust arm angles in your own code, or reseat the horn. Arm trims are on the [Roadmap](Roadmap#arm-servo-trims).
 
 ## Why trims are needed
 
