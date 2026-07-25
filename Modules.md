@@ -79,7 +79,7 @@ unsigned long us = Ultrasonic::echoMicros(); // raw pulse width, 0 = timeout
 constexpr long oor = Ultrasonic::OUT_OF_RANGE_CM;  // 999
 ```
 
-The median filter and sample count are set in `config.ultrasonic` -- see [Configuration](Configuration#ultrasonic--ultrasonicconfig).
+The median filter and sample count are set in `config.ultrasonic` -- see [Configuration](Configuration#configuration-options).
 
 ## Buzzer
 
@@ -150,7 +150,7 @@ ArmServos::waveRight(2);
 ArmServos::waveLeft(2);
 ```
 
-Nothing happens unless arms are enabled in the [configuration](Configuration#arms--armsconfig).
+Nothing happens unless arms are enabled in the [configuration](Configuration#configuration-options).
 
 ## TouchSensor
 
