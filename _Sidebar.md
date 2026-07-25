@@ -14,18 +14,15 @@
 **The Basics**
 
 - [Mouth](Mouth)
-- [Eyes](Eyes)
 - [Voice](Voice)
 - [Movement](Movement)
 - [Arms](Arms)
 - [Gestures](Gestures)
 - [Motion](Motion)
-
-**The Senses**
-
 - [Sensors](Sensors)
-- [Touch](Touch)
+- [Eyes](Eyes)
 - [Ears](Ears)
+- [Touch](Touch)
 - [Light](Light)
 - [Balance](Balance)
 

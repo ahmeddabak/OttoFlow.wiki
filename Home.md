@@ -68,18 +68,15 @@ Start at the top layer. Drop one level whenever you need more control. Nothing i
 **The Basics**
 
 - [Mouth](Mouth) -- the 8x8 LED matrix: icons, digits, scrolling text.
-- [Eyes](Eyes) -- the ultrasonic distance sensor.
 - [Voice](Voice) -- sounds, tones, and melodies.
 - [Movement](Movement) -- walking, turning, dance moves, poses.
 - [Arms](Arms) -- the optional humanoid arm servos.
 - [Gestures](Gestures) -- whole-body performances: movement, face and sound in one call.
 - [Motion](Motion) -- the master switch for every servo.
-
-**The Senses**
-
 - [Sensors](Sensors) -- the overview: which sense is which, and the habits common to all.
-- [Touch](Touch) -- the touch pad or push button.
+- [Eyes](Eyes) -- the ultrasonic distance sensor.
 - [Ears](Ears) -- the microphone: loudness and clap detection.
+- [Touch](Touch) -- the touch pad or push button.
 - [Light](Light) -- the photoresistor.
 - [Balance](Balance) -- the MPU-6050 motion sensor: tilt, upside down, shake.
 
