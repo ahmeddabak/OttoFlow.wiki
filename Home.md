@@ -21,7 +21,7 @@ void loop() {
 }
 ```
 
-That is a complete obstacle-avoiding robot. No pin maps, no library wiring, no magic numbers.
+That is a complete obstacle-avoiding robot. No pin maps, no library wiring, no magic numbers. See [Examples](Examples) for fuller, ready-to-flash sketches.
 
 ## Why OttoFlow
 
@@ -63,6 +63,7 @@ Start at the top layer. Drop one level whenever you need more control. Nothing i
 
 - [Installation](Installation)
 - [Configuration](Configuration)
+- [Examples](Examples) -- complete, ready-to-flash sketches.
 
 **The Basics**
 

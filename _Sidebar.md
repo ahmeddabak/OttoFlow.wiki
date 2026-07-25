@@ -9,6 +9,7 @@
 
 - [Installation](Installation)
 - [Configuration](Configuration)
+- [Examples](Examples)
 
 **The Basics**
 
