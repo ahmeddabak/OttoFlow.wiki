@@ -66,7 +66,7 @@ Used with [`Voice::play()`](Voice) and [`Buzzer::play()`](Modules#buzzer). These
 
 ## Gestures
 
-Used with [`Gestures::play()`](Movement#gestures) and [`LegServos::playGesture()`](Modules#legservos). A gesture is a whole canned performance -- leg/foot movement, a face on the matrix, and a sound, choreographed together. These 13 map to the OttoDIYLib `Otto*` gesture ids, and the choreography itself lives in OttoDIYLib's `playGesture()`.
+Used with [`Gestures::play()`](Gestures) and [`LegServos::playGesture()`](Modules#legservos). A gesture is a whole canned performance -- leg/foot movement, a face on the matrix, and a sound, choreographed together. These 13 map to the OttoDIYLib `Otto*` gesture ids, and the choreography itself lives in OttoDIYLib's `playGesture()`.
 
 Each gesture **blocks** for roughly 0.5 to 3 seconds (nothing else in `loop()` runs meanwhile) and **self-resets** at the end -- it returns to `home()` and shows a happy-open mouth.
 

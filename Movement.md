@@ -7,7 +7,7 @@
 - [Dance moves](#dance-moves)
 - [Gestures](#gestures)
 - [Poses and single servos](#poses-and-single-servos)
-- [Enabling and disabling movement](#enabling-and-disabling-movement)
+- [Enabling and disabling the legs](#enabling-and-disabling-the-legs)
 - [Understanding steps, period and amplitude](#understanding-steps-period-and-amplitude)
 - [Movement blocks](#movement-blocks)
 - [Going lower: the LegServos module](#going-lower-the-legservos-module)
@@ -112,24 +112,15 @@ Legs::center();
 
 ## Gestures
 
-A gesture is a whole performance: movement, a face on the matrix, and a sound, in one call.
+A gesture is a whole canned performance -- leg movement, a face on the matrix, and a sound -- played by one call:
 
 ```cpp
 Gestures::play(Gesture::Victory);
-Gestures::play(Gesture::Love);
-Gestures::play(Gesture::Sleeping);
 ```
 
-Thirteen are built in -- see the [full list, with what each one does](Icon-Sound-and-Gesture-Reference#gestures). Each **blocks** for roughly 0.5 to 3 seconds and **self-resets** at the end, returning to `home()` with a happy face. Because gestures move the legs, they respect `Legs::disable()` / `Motion::disable()`: a disabled robot performs nothing rather than half of the gesture.
+Thirteen are built in, each blocking for roughly 0.5 to 3 seconds and self-resetting at the end. Because they move the legs, they honour `Legs::disable()` and [`Motion::disable()`](Motion) like any other movement call.
 
-Two names catch people out. `Gesture::Wave` is a wave pattern animated on the LED mouth -- it does **not** move a limb; the physical wave is [`Arms::waveRight()`](Arms#waving). And `Gesture::Fail` deliberately goes limp mid-gesture, so the momentary flop is expected. (`Wave` and `Magic` are mouth-and-sound only, so they play even while movement is disabled.)
-
-Gestures are the fastest way to give a sketch personality:
-
-```cpp
-if (Eyes::closerThanCm(10)) Gestures::play(Gesture::Confused);
-if (Touch::wasTapped())     Gestures::play(Gesture::Happy);
-```
+See [Gestures](Gestures) for the full story, and the [Icon, Sound and Gesture Reference](Icon-Sound-and-Gesture-Reference#gestures) for what each one does on the robot.
 
 ## Poses and single servos
 
@@ -151,7 +142,7 @@ Legs::positionAllDegrees(70, 110, 90, 90, 800);   // a slow lean
 
 Arguments are, in order: left leg, right leg, left foot, right foot, and the duration in milliseconds.
 
-## Enabling and disabling movement
+## Enabling and disabling the legs
 
 ```cpp
 Legs::disable();     // detach the four leg servos
@@ -161,15 +152,7 @@ bool moving = Legs::isEnabled();
 
 While disabled, the servos are detached -- no jitter, no current draw -- and **every movement call is a silent no-op**. Your sketch keeps running normally; the robot simply stays still.
 
-`Motion` is the switch for *all* servos, legs and arms together. It is the single call for "the robot must not move":
-
-```cpp
-Motion::disable();   // legs and arms
-Motion::enable();    // re-attaches arms only if this build has them
-bool any = Motion::isEnabled();
-```
-
-Use `Motion` for safety and bench work; use `Legs::disable()` or `Arms::relax()` when you deliberately want one group off.
+This switch covers the legs alone. For "the robot must not move" -- legs *and* arms, the one call for safety and bench work -- see [Motion](Motion).
 
 ## Understanding steps, period and amplitude
 

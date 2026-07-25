@@ -36,7 +36,7 @@ Now every movement and every sound call is a silent no-op. You can run your real
 
 | Call | Affects | Use when |
 | --- | --- | --- |
-| `Motion::disable()` / `enable()` | All servos, legs and arms | "The robot must not move" -- the one call for safety |
+| [`Motion::disable()`](Motion) / `enable()` | All servos, legs and arms | "The robot must not move" -- the one call for safety |
 | `Legs::disable()` / `enable()` | The four leg and foot servos | You want the legs off but the arms working |
 | `Arms::relax()` / `hold()` | The two arm servos | You want the arms off but the legs working |
 | `Voice::mute()` / `unmute()` | The buzzer | Testing near people, or at night |

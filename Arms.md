@@ -112,7 +112,7 @@ bool active = Arms::isActive();
 
 A detached servo consumes no current and makes no noise, and you can move the arm by hand -- useful while you check clearances or judge a mounting angle. A held servo resists being moved and hums quietly.
 
-`Motion::disable()` relaxes the arms along with the legs. `Motion::enable()` re-attaches them, but only if arms are enabled in the configuration.
+[`Motion::disable()`](Motion) relaxes the arms along with the legs. `Motion::enable()` re-attaches them, but only if arms are enabled in the configuration.
 
 > **Note**
 > `Arms::hold()` on a build with `arms.enabled = false` does nothing, and

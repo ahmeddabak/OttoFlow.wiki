@@ -117,7 +117,7 @@ Arms::waveRight(uint8_t times = 2);   Arms::waveLeft(uint8_t times = 2);
 Arms::relax();  Arms::hold();  bool Arms::isActive();
 ```
 
-### Motion -- [details](Movement#enabling-and-disabling-movement)
+### Motion -- [details](Motion)
 
 ```cpp
 Motion::disable();   // all servos, legs and arms
@@ -125,7 +125,7 @@ Motion::enable();
 bool Motion::isEnabled();
 ```
 
-### Gestures -- [details](Movement#gestures)
+### Gestures -- [details](Gestures)
 
 ```cpp
 Gestures::play(Gesture gesture);

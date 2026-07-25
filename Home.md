@@ -70,8 +70,10 @@ Start at the top layer. Drop one level whenever you need more control. Nothing i
 - [Mouth](Mouth) -- the 8x8 LED matrix: icons, digits, scrolling text.
 - [Eyes](Eyes) -- the ultrasonic distance sensor.
 - [Voice](Voice) -- sounds, tones, and melodies.
-- [Movement](Movement) -- walking, turning, dance moves, gestures, poses.
+- [Movement](Movement) -- walking, turning, dance moves, poses.
 - [Arms](Arms) -- the optional humanoid arm servos.
+- [Gestures](Gestures) -- whole-body performances: movement, face and sound in one call.
+- [Motion](Motion) -- the master switch for every servo.
 
 **The Senses**
 

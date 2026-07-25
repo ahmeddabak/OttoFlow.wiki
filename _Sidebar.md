@@ -18,6 +18,8 @@
 - [Voice](Voice)
 - [Movement](Movement)
 - [Arms](Arms)
+- [Gestures](Gestures)
+- [Motion](Motion)
 
 **The Senses**
 
