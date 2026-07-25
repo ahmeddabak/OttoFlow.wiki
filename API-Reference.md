@@ -111,6 +111,7 @@ Legs::saveTrimsToEeprom();
 Arms::raiseBoth(uint8_t deg = 160);   Arms::lowerBoth(uint8_t deg = 20);
 Arms::raiseLeft(uint8_t deg = 160);   Arms::raiseRight(uint8_t deg = 160);
 Arms::waveRight(uint8_t times = 2);   Arms::waveLeft(uint8_t times = 2);
+Arms::home();   // both arms to 90 (centre)
 Arms::relax();  Arms::hold();  bool Arms::isActive();
 ```
 

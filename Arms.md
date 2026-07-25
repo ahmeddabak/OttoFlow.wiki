@@ -60,6 +60,14 @@ Arms::raiseLeft(90);
 Arms::lowerBoth(0);
 ```
 
+To bring both arms back to the centre rest position, use `Arms::home()`:
+
+```cpp
+Arms::home();             // both arms to 90 degrees (centre)
+```
+
+It is the arm counterpart to [`Legs::home()`](Movement) -- the same neutral, symmetric resting pose, and the natural call for centring the servos before you mount the horns (see [Mounting and angles](#mounting-and-angles)).
+
 Angles are 0 to 180 degrees and values above 180 are clamped. The movement is immediate -- the servo travels at its own speed and the call returns at once. To hold a pose, simply do not command a new angle.
 
 ## Waving
@@ -106,7 +114,7 @@ What "up" means depends entirely on how you pressed the servo horns onto the spl
 Before mounting the horns, centre the servos so you can align them with the arm at rest:
 
 ```cpp
-Arms::raiseBoth(90);
+Arms::home();        // both arms to 90 degrees (centre)
 ```
 
 ## Going lower: the ArmServos module
