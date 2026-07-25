@@ -97,7 +97,7 @@ void loop() {
   if (bt.available()) {
     char c = bt.read();
     if (c == 'f') Legs::walkForward(1);
-    if (c == 's') Legs::home();
+    if (c == 's') Legs::center();
   }
   bt.println(Eyes::distanceCm());
 }

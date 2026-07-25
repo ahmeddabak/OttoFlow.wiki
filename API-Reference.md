@@ -80,7 +80,8 @@ Voice::mute();  Voice::unmute();  bool Voice::isMuted();
 ### Legs -- [details](Movement)
 
 ```cpp
-Legs::enable();  Legs::disable();  bool Legs::isEnabled();  Legs::home();
+Legs::enable();  Legs::disable();  bool Legs::isEnabled();
+Legs::center();  Legs::home();    // home() is an alias for center()
 
 Legs::walkForward(float steps, int periodMs = 1000);
 Legs::walkBackward(float steps, int periodMs = 1000);
@@ -108,10 +109,11 @@ Legs::saveTrimsToEeprom();
 ### Arms -- [details](Arms)
 
 ```cpp
-Arms::raiseBoth(uint8_t deg = 160);   Arms::lowerBoth(uint8_t deg = 20);
-Arms::raiseLeft(uint8_t deg = 160);   Arms::raiseRight(uint8_t deg = 160);
+Arms::center();  Arms::home();         // home() is an alias for center()
+Arms::up();      Arms::down();         // mirrored: left 180/right 0, left 0/right 180
+Arms::raiseBoth(uint8_t deg = 160);   Arms::lowerBoth(uint8_t deg = 20);   // mirrored: right gets 180 - deg
+Arms::raiseLeft(uint8_t deg = 160);   Arms::raiseRight(uint8_t deg = 160); // raw single-servo angles
 Arms::waveRight(uint8_t times = 2);   Arms::waveLeft(uint8_t times = 2);
-Arms::home();   // both arms to 90 (centre)
 Arms::relax();  Arms::hold();  bool Arms::isActive();
 ```
 
@@ -166,7 +168,7 @@ Melody::playHz(const uint16_t* notesHz, const uint8_t* beats, uint8_t count, uin
 Melody::playHappyBirthday();
 
 // LegServos  (dir: 1 forward/left, -1 backward/right)
-LegServos::enable();  LegServos::disable();  bool LegServos::isEnabled();  LegServos::home();
+LegServos::enable();  LegServos::disable();  bool LegServos::isEnabled();  LegServos::center();
 LegServos::walk(float, int, int);  LegServos::turn(...);  LegServos::bend(...);  LegServos::shakeLeg(...);
 LegServos::jump(float = 1, int = 2000);
 LegServos::upDown/swing/tiptoeSwing/jitter/ascendingTurn(float cycles, int periodMs, int amplitude);
@@ -179,6 +181,8 @@ LegServos::setTrimsDegrees(int, int, int, int);  LegServos::saveTrimsToEeprom();
 // ArmServos
 ArmServos::attach();  ArmServos::detach();  bool ArmServos::isAttached();
 ArmServos::positionLeftDegrees(uint8_t);  ArmServos::positionRightDegrees(uint8_t);  ArmServos::positionBothDegrees(uint8_t);
+ArmServos::positionBothMirroredDegrees(uint8_t);  // left = angle, right = 180 - angle
+ArmServos::center();  ArmServos::up();  ArmServos::down();
 ArmServos::waveRight(uint8_t = 2);  ArmServos::waveLeft(uint8_t = 2);
 
 // TouchSensor

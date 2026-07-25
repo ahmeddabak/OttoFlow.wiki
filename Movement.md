@@ -2,6 +2,7 @@
 
 - [Introduction](#introduction)
 - [Walking and turning](#walking-and-turning)
+- [Center and home](#center-and-home)
 - [Small moves](#small-moves)
 - [Dance moves](#dance-moves)
 - [Gestures](#gestures)
@@ -18,7 +19,7 @@
 ```cpp
 Legs::walkForward(2);
 Legs::turnLeft(1);
-Legs::home();
+Legs::center();
 ```
 
 Movement is enabled after `OttoFlow::start()`. To keep the robot still while you work on other hardware, see [Bench Testing](Bench-Testing).
@@ -45,13 +46,17 @@ Legs::walkForward(4, 1300);      // careful
 
 Defaults are 1000 ms for walking and 2000 ms for turning. Roughly 600 to 1400 ms is the useful walking range; below that the servos cannot keep up and Otto shuffles in place.
 
-`home()` returns all four servos to the rest position. It is worth calling before and after a sequence, so every behaviour starts from the same stance:
+## Center and home
+
+`center()` returns all four servos to the rest position -- 90 degrees, the same reference pose you calibrate against. It is worth calling before and after a sequence, so every behaviour starts from the same stance:
 
 ```cpp
-Legs::home();
+Legs::center();
 Legs::walkForward(3);
-Legs::home();
+Legs::center();
 ```
+
+`Legs::home()` is an alias for `center()`; use whichever word fits your sketch. [`Arms`](Arms#center-up-and-down) has the same pair.
 
 ## Small moves
 
@@ -97,12 +102,12 @@ Legs::flapBackward(2);
 A short routine:
 
 ```cpp
-Legs::home();
+Legs::center();
 Legs::upDown(2, 800, 25);
 Legs::moonwalkLeft(3);
 Legs::moonwalkRight(3);
 Legs::jitter(2, 400, 30);
-Legs::home();
+Legs::center();
 ```
 
 ## Gestures

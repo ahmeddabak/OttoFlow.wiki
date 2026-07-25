@@ -116,7 +116,7 @@ The four leg and foot servos: locomotion, dance, gestures, direct control, and c
 ```cpp
 LegServos::enable();
 LegServos::disable();
-LegServos::home();
+LegServos::center();
 
 LegServos::walk(2, 1000, 1);               // steps, periodMs, dir (1 fwd, -1 back)
 LegServos::turn(3, 2000, -1);
@@ -145,7 +145,11 @@ ArmServos::detach();
 bool a = ArmServos::isAttached();
 ArmServos::positionLeftDegrees(140);
 ArmServos::positionRightDegrees(40);
-ArmServos::positionBothDegrees(90);
+ArmServos::positionBothDegrees(90);           // same angle to both
+ArmServos::positionBothMirroredDegrees(140);  // left 140, right 40
+ArmServos::center();                          // both to 90
+ArmServos::up();                              // left 180, right 0
+ArmServos::down();                            // left 0, right 180
 ArmServos::waveRight(2);
 ArmServos::waveLeft(2);
 ```

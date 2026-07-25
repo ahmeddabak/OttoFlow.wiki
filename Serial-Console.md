@@ -85,6 +85,8 @@ Enable a group first with `legs on` or `motion on`.
 | `foot l\|r <0-180>` | Move one foot servo |
 | `arm l\|r <0-180>` | Move one arm servo (needs arms enabled) |
 | `arms on` / `arms off` | Hold or relax the arm servos |
+| `arms center` | Send both arms to 90, the arm rest position (`arms home` also works) |
+| `arms up` / `arms down` | Both arms straight up / down at the sides (mirrored angles) |
 | `center` | Send all leg servos to 90, the calibration reference |
 | `pose <ll> <lr> <fl> <fr> [ms]` | Move all four leg servos to a stance, smoothly |
 
