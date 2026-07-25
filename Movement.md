@@ -115,7 +115,9 @@ Gestures::play(Gesture::Love);
 Gestures::play(Gesture::Sleeping);
 ```
 
-Thirteen are built in -- see the [full list](Icon-Sound-and-Gesture-Reference#gestures). Because gestures move the legs, they respect `Legs::disable()`: a disabled robot performs nothing rather than half of the gesture.
+Thirteen are built in -- see the [full list, with what each one does](Icon-Sound-and-Gesture-Reference#gestures). Each **blocks** for roughly 0.5 to 3 seconds and **self-resets** at the end, returning to `home()` with a happy face. Because gestures move the legs, they respect `Legs::disable()` / `Motion::disable()`: a disabled robot performs nothing rather than half of the gesture.
+
+Two names catch people out. `Gesture::Wave` is a wave pattern animated on the LED mouth -- it does **not** move a limb; the physical wave is [`Arms::waveRight()`](Arms#waving). And `Gesture::Fail` deliberately goes limp mid-gesture, so the momentary flop is expected. (`Wave` and `Magic` are mouth-and-sound only, so they play even while movement is disabled.)
 
 Gestures are the fastest way to give a sketch personality:
 

@@ -66,28 +66,38 @@ Used with [`Voice::play()`](Voice) and [`Buzzer::play()`](Modules#buzzer). These
 
 ## Gestures
 
-Used with [`Gestures::play()`](Movement#gestures) and [`LegServos::playGesture()`](Modules#legservos). A gesture combines movement, a face on the matrix, and a sound. These 13 map to the OttoDIYLib `Otto*` gesture ids.
+Used with [`Gestures::play()`](Movement#gestures) and [`LegServos::playGesture()`](Modules#legservos). A gesture is a whole canned performance -- leg/foot movement, a face on the matrix, and a sound, choreographed together. These 13 map to the OttoDIYLib `Otto*` gesture ids, and the choreography itself lives in OttoDIYLib's `playGesture()`.
 
-| `Gesture::` | Description |
-| --- | --- |
-| `Happy` | A happy little dance |
-| `SuperHappy` | An excited dance |
-| `Sad` | Droops and frowns |
-| `Sleeping` | Nods off |
-| `Fart` | Exactly what you think |
-| `Confused` | Puzzled wobble |
-| `Love` | Hearts and a sway |
-| `Angry` | Stomps |
-| `Fretful` | Anxious jitter |
-| `Magic` | A magical flourish |
-| `Wave` | A greeting wave |
-| `Victory` | A triumphant pose |
-| `Fail` | A defeated slump |
+Each gesture **blocks** for roughly 0.5 to 3 seconds (nothing else in `loop()` runs meanwhile) and **self-resets** at the end -- it returns to `home()` and shows a happy-open mouth.
+
+| `Gesture::` | What Otto does | Duration |
+| --- | --- | --- |
+| `Happy` | Chirps, smiles, gives one side-to-side swing, plays a happy jingle | ~1 s |
+| `SuperHappy` | The excited version: a happy song, rocks up on its tiptoes twice, then a super-happy song | ~2.5 s |
+| `Sad` | Slumps into a drooped pose, frowns, and sighs down a scale of falling tones | ~2.5 s |
+| `Sleeping` | Settles into a low "bed" pose and snores through an animated Zzz dream mouth (four breaths), then a cuddly sigh | ~3 s |
+| `Fart` | A three-part rear-tilt routine with a tongue-out face and three escalating fart sounds | ~2.5 s |
+| `Confused` | Cocks its head to one side with a wavy mouth and a puzzled warble | ~1 s |
+| `Love` | Shows a heart, plays a cuddly tune, and sways through two slow crusaito steps | ~3.5 s |
+| `Angry` | Scowls, stabs out sharp aggressive tones, and snaps its head left then right | ~2 s |
+| `Fretful` | Anxious: tense tones, then nervously jitters a foot back and forth four times | ~1.5 s |
+| `Magic` | A spell-casting ripple across the mouth with a rising/falling warble, four times. **Face and sound only -- no body movement** | ~3 s |
+| `Wave` | A wave pattern scrolls across the LED mouth with a warbling sweep. **A screen animation, _not_ a physical wave** -- for that use [`Arms::waveRight()`](Arms#waving) | ~4 s |
+| `Victory` | Splays its feet outward with rising sci-fi tones, looks surprised, then celebrates with tiptoe rocks and a super-happy song | ~3 s |
+| `Fail` | Sinks into a defeated collapse down a falling scale, shows X-eyes, then goes limp -- it **detaches the servos** with a long low groan -- before recovering | ~4 s |
 
 > **Note**
-> Gestures move the legs, so they honour `Legs::disable()`. On the bench, a
-> disabled robot performs no gesture at all rather than the face and sound
-> without the movement.
+> Gestures move the legs, so they honour `Legs::disable()` / `Motion::disable()`.
+> On the bench, a disabled robot performs no gesture at all, rather than the
+> face and sound without the movement. (`Magic` and `Wave` are the exceptions:
+> they are mouth-and-sound only, so they still play while movement is disabled.)
+
+> **Warning**
+> Two names mislead. **`Wave`** is a mouth animation, not a greeting wave with a
+> limb -- the physical wave is [`Arms::waveRight()`](Arms#waving), a separate
+> call on the Humanoid build. **`Fail`** deliberately goes limp mid-gesture
+> (`detachServos()`), so the robot flopping before it recovers is expected, not
+> a fault.
 
 ### App protocol ids
 
