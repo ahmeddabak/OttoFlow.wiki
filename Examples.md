@@ -6,6 +6,7 @@ Complete, ready-to-flash sketches. Copy any one into your project's `main.cpp` (
 - [Curious desk pet](#curious-desk-pet)
 - [Clap to dance](#clap-to-dance)
 - [Do not drop me](#do-not-drop-me)
+- [Distance meter](#distance-meter)
 - [Where to go next](#where-to-go-next)
 
 > **Note**
@@ -180,6 +181,54 @@ void loop() {
 - The four conditions are tested most-urgent first, so a hard shake wins over a mere tilt.
 - The `next != mood` guard is the key idea: it turns a continuously-true condition (you are *still* holding it tilted) into a single reaction, so the sound plays once on the change instead of machine-gunning every loop.
 - `Motion::disable()` detaches the servos while you handle the robot -- no current draw, no buzzing, nothing to move by accident. The motion sensor is unaffected; `Balance` reads the MPU directly.
+
+## Distance meter
+
+Otto shows a picture of its own when nothing is near, and a bar that grows as you come closer. No servos: a matrix-only sketch that is safe to run on the desk.
+
+**Needs:** the standard kit (distance sensor + matrix).
+
+```cpp
+#include <OttoFlow.h>
+
+const long FAR_CM = 60;        // beyond this the bar is empty
+
+OTTOFLOW_ICON(Alien,           // eight rows, top to bottom; 1 = LED on
+  0b00111100,
+  0b01111110,
+  0b11011011,
+  0b11111111,
+  0b01011010,
+  0b10000001,
+  0b01000010,
+  0b00100100);
+
+void setup() {
+  OttoFlow::start();
+  Motion::disable();           // the desk is not the floor
+}
+
+void loop() {
+  long cm = Eyes::distanceCm();
+
+  if (cm >= FAR_CM) {
+    Mouth::showCustom(Alien);  // nobody around: show the mascot
+  } else {
+    // Rows light up from the bottom as the distance shrinks.
+    uint8_t lit = (uint8_t)(8 - (cm * 8) / FAR_CM);
+    uint8_t rows[8];
+    for (uint8_t y = 0; y < 8; y++) rows[y] = (y >= 8 - lit) ? 0xFF : 0x00;
+    Matrix::drawBitmap(rows);
+  }
+  delay(100);
+}
+```
+
+**How it works**
+
+- `OTTOFLOW_ICON` puts the picture in flash; the rows are written in binary so the alien is visible right there in the source.
+- `Matrix::drawBitmap()` takes the same eight-row layout from RAM, for pictures you compute as you go. Both rotate with `config.matrix.orientation`, so they come out the same way up as the built-in mouths.
+- Only the pixels that changed are sent to the matrix, so redrawing the bar ten times a second costs almost nothing.
 
 ## Where to go next
 

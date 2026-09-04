@@ -57,6 +57,8 @@ The LED matrix, with pixel-level control the `Mouth` facade does not offer. See 
 
 ```cpp
 Matrix::drawIcon(Icon::Heart);
+Matrix::drawCustomIcon(MyIcon);        // an OTTOFLOW_ICON of your own
+Matrix::drawBitmap(rows);              // uint8_t[8] built at runtime
 Matrix::drawDigit(7);                  // 0..9
 Matrix::drawMouthId(17);               // raw OttoDIYLib mouth index, 0..30
 Matrix::drawPixel(3, 4, true);         // one LED
@@ -66,7 +68,7 @@ Matrix::setBrightness(8);              // 0..15
 Matrix::clear();
 ```
 
-`drawMouthId()` reaches the built-in shapes that have no `Icon` name; `drawPattern()` uses the driver's raw pattern encoding, the same the phone app sends.
+`drawMouthId()` reaches the built-in shapes that have no `Icon` name; `drawPattern()` uses the driver's raw pattern encoding, the same the phone app sends. `drawCustomIcon()` and `drawBitmap()` take a full 8x8 frame -- eight bytes, top row first, leftmost pixel in the highest bit -- from flash and from RAM respectively, and rotate it to match `config.matrix.orientation`; see [Your own icons](Mouth#your-own-icons). Only the pixels that changed since the last frame are sent to the display, so redrawing a blinking icon or a growing bar is cheap. `drawPixel()` is raw: hardware coordinates, no rotation.
 
 ## Ultrasonic
 

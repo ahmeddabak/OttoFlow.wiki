@@ -5,7 +5,7 @@ What is planned, in plain language -- no versions, no dates, just the work ahead
 - [Non-blocking motion engine](#non-blocking-motion-engine)
 - [Event system](#event-system)
 - [Bench mode in one call](#bench-mode-in-one-call)
-- [Custom icons and animations](#custom-icons-and-animations)
+- [Matrix animations](#matrix-animations)
 - [Arm servo trims](#arm-servo-trims)
 - [Servo calibration wizard](#servo-calibration-wizard)
 - [More add-on modules](#more-add-on-modules)
@@ -38,19 +38,16 @@ This removes hand-written if/else state machines from reactive sketches. It depe
 
 `OttoFlow::benchMode()` -- shorthand for the desk-testing setup: all servos detached (`Motion::disable()`), sounds muted (`Voice::mute()`), and the serial console started, plus a clear indicator on the matrix that the robot is in test mode. Today that is three calls; see [Bench Testing](Bench-Testing).
 
-## Custom icons and animations
+## Matrix animations
 
-The matrix currently offers the built-in OttoDIYLib mouth shapes plus single-pixel drawing. Planned: define your own 8x8 icons and multi-frame animations, and show them like built-ins.
+Custom 8x8 icons are in -- `OTTOFLOW_ICON` plus `Mouth::showCustom()`, see [Your own icons](Mouth#your-own-icons) -- but every frame of a moving picture is still a hand-rolled loop in the sketch. Planned: multi-frame animations defined next to the icons and played like built-ins.
 
 ```cpp
-OTTOFLOW_ICON(MyAlien,
-  0b00111100,
-  0b01111110,
-  ...);
-Mouth::showCustom(MyAlien);
+OTTOFLOW_ANIMATION(Blink, Eyes, EyesHalf, EyesClosed, EyesHalf, Eyes);
+Mouth::playAnimation(Blink, 80);   // ms per frame
 ```
 
-Stored in flash (`PROGMEM`), so they cost no RAM. See [Mouth](Mouth).
+Stored in flash (`PROGMEM`) like the icons, so they cost no RAM. Non-blocking playback rides on the motion engine's `OttoFlow::update()`.
 
 ## Arm servo trims
 

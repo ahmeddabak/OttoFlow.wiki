@@ -67,7 +67,7 @@ Start at the top layer. Drop one level whenever you need more control. Nothing i
 
 **The Basics**
 
-- [Mouth](Mouth) -- the 8x8 LED matrix: icons, digits, scrolling text.
+- [Mouth](Mouth) -- the 8x8 LED matrix: icons, your own icons, digits, scrolling text.
 - [Voice](Voice) -- sounds, tones, and melodies.
 - [Movement](Movement) -- walking, turning, dance moves, poses.
 - [Arms](Arms) -- the optional humanoid arm servos.

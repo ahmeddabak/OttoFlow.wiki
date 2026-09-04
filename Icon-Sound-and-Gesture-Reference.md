@@ -34,7 +34,7 @@ Used with [`Mouth::show()`](Mouth) and [`Matrix::drawIcon()`](Modules#matrix). T
 | `Thunder` | A lightning bolt |
 | `Culito` | The classic Otto "culito" |
 
-Digits 0 through 9 are shown separately with [`Mouth::showDigit()`](Mouth#digits), not as icons.
+Digits 0 through 9 are shown separately with [`Mouth::showDigit()`](Mouth#digits), not as icons. Pictures of your own are defined with `OTTOFLOW_ICON` and shown with `Mouth::showCustom()` -- see [Your own icons](Mouth#your-own-icons).
 
 The console `mouth <name>` command exposes a common subset by name: `heart happy smile sad angry surprised confused tongue ok x question line`. The full set above is reachable from code.
 

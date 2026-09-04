@@ -2,6 +2,7 @@
 
 - [Introduction](#introduction)
 - [Showing icons](#showing-icons)
+- [Your own icons](#your-own-icons)
 - [Digits](#digits)
 - [Scrolling text](#scrolling-text)
 - [Brightness](#brightness)
@@ -51,6 +52,35 @@ void loop() {
   Mouth::show(Eyes::closerThanCm(15) ? Icon::Surprised : Icon::Happy);
 }
 ```
+
+## Your own icons
+
+Draw any 8x8 picture you like and show it exactly like a built-in one:
+
+```cpp
+OTTOFLOW_ICON(Alien,
+  0b00111100,
+  0b01111110,
+  0b11011011,
+  0b11111111,
+  0b01011010,
+  0b10000001,
+  0b01000010,
+  0b00100100);
+
+void setup() {
+  OttoFlow::start();
+  Mouth::showCustom(Alien);
+}
+```
+
+Eight rows, top to bottom; within a row the leftmost pixel is the highest bit, so the icon reads on screen exactly as it reads in the source. Write the rows in binary and you can see the picture while you draw it.
+
+The icon lives in flash (`PROGMEM`), so it costs no RAM -- draw as many as you like. Put the `OTTOFLOW_ICON` line outside any function, and always define icons with the macro: `showCustom()` reads from flash, so an icon built by hand in RAM would show garbage.
+
+Custom icons honour `config.matrix.orientation` the same way the built-in ones do; a picture that is upside down needs the orientation changed, not the icon redrawn. Unlike the built-in mouths, which cover only the middle 6x5 of the display, a custom icon paints all 64 pixels.
+
+To share icons between files, declare them `extern const CustomIcon Alien;` in a header and put the `OTTOFLOW_ICON` line in one `.cpp`.
 
 ## Digits
 
@@ -106,8 +136,11 @@ Turns every LED off. The matrix keeps whatever was last drawn even across a rese
 Matrix::drawPixel(3, 4, true);     // one LED on
 Matrix::drawMouthId(17);           // raw OttoDIYLib mouth index, 0..30
 Matrix::drawPattern(0b0000000000110010010000100000000000);  // raw pattern
+
+uint8_t bar[8] = {0, 0, 0, 0, 0, 0xFF, 0xFF, 0xFF};
+Matrix::drawBitmap(bar);           // a full 8x8 frame built at runtime
 ```
 
-`drawMouthId()` reaches the handful of built-in shapes that have no `Icon` name yet. `drawPattern()` takes a raw pattern in the driver's 6x5 grid encoding -- the same format the Otto DIY phone app sends over Bluetooth.
+`drawMouthId()` reaches the handful of built-in shapes that have no `Icon` name yet. `drawPattern()` takes a raw pattern in the driver's 6x5 grid encoding -- the same format the Otto DIY phone app sends over Bluetooth. `drawBitmap()` takes the same eight-row layout as `OTTOFLOW_ICON`, but from RAM, for pictures you compute on the fly -- progress bars, meters, a bouncing pixel. `drawPixel()` addresses the raw hardware grid and ignores the orientation setting.
 
-Custom 8x8 icons and multi-frame animations are on the [Roadmap](Roadmap#custom-icons-and-animations).
+Multi-frame animations are on the [Roadmap](Roadmap#matrix-animations).

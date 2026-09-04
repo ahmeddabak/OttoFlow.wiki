@@ -52,10 +52,14 @@ Full field tables: [Configuration](Configuration#configuration-options).
 
 ```cpp
 Mouth::show(Icon icon);
+Mouth::showCustom(const CustomIcon& icon);             // defined with OTTOFLOW_ICON
 Mouth::showDigit(uint8_t digit);                       // 0..9
 Mouth::scrollText(const char* text, uint8_t speedMs = 50);
 Mouth::setBrightness(uint8_t level);                   // 0..15
 Mouth::clear();
+
+struct CustomIcon { uint8_t rows[8]; };                // 8x8, top row first, MSB = left
+OTTOFLOW_ICON(name, r0, r1, r2, r3, r4, r5, r6, r7);   // defines `name` in flash
 ```
 
 ### Eyes -- [details](Eyes)
@@ -151,7 +155,8 @@ Full descriptions on the [Modules](Modules) page. Signatures:
 
 ```cpp
 // Matrix
-Matrix::drawIcon(Icon);  Matrix::drawDigit(uint8_t);  Matrix::drawMouthId(uint8_t);
+Matrix::drawIcon(Icon);  Matrix::drawCustomIcon(const CustomIcon&);  Matrix::drawBitmap(const uint8_t rows[8]);
+Matrix::drawDigit(uint8_t);  Matrix::drawMouthId(uint8_t);
 Matrix::drawPixel(uint8_t x, uint8_t y, bool on);  Matrix::drawPattern(unsigned long);
 Matrix::scrollText(const char*, uint8_t speedMs = 50);  Matrix::setBrightness(uint8_t);  Matrix::clear();
 
